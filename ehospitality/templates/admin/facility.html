@@ -1,0 +1,26 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<h3>Facility Management</h3>
+
+<h5 class="mt-4">Departments</h5>
+<ul class="list-group mb-4">
+    {% for d in departments %}
+    <li class="list-group-item">{{ d.name }}</li>
+    {% endfor %}
+</ul>
+
+<h5>Resources</h5>
+<ul class="list-group">
+    {% for r in resources %}
+    <li class="list-group-item">
+        {{ r.name }} –
+        {% if r.available %}
+            <span class="text-success">Available</span>
+        {% else %}
+            <span class="text-danger">Unavailable</span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

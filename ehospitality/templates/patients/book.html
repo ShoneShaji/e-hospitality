@@ -1,0 +1,35 @@
+{% extends 'patients/patient_base.html' %}
+
+{% block patient_content %}
+<h3 class="mb-3">Book Appointment</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-2">
+        <label class="form-label">Select Doctor</label>
+        <select name="doctor" class="form-control" required>
+            <option value="" disabled selected>Select Doctor</option>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">
+                    {{ doctor.user.username }} - {{ doctor.specialization }}
+                </option>
+            {% empty %}
+                <option disabled>No doctors available</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Time</label>
+        <input type="time" name="time" class="form-control" required>
+    </div>
+
+    <button class="btn btn-primary">Book Appointment</button>
+</form>
+{% endblock %}

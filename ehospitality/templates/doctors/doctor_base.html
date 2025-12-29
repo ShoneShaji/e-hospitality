@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/doctor_base.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="doctor-wrapper">
+
+    <aside class="doctor-sidebar">
+        <h4 class="brand">E-Hospitality</h4>
+
+        <a href="{% url 'doctor_dashboard' %}">Doctor Workspace</a>
+        <a href="{% url 'doctor_profile' %}">My Profile</a>
+        <a href="{% url 'doctor_appointments' %}">Appointments</a>
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </aside>
+
+    <main class="doctor-main">
+        {% block doctor_content %}{% endblock %}
+    </main>
+
+</div>
+{% endblock %}

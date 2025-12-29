@@ -1,0 +1,26 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<h3>Manage Appointments</h3>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient.user.username }}</td>
+            <td>{{ a.doctor.user.username }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

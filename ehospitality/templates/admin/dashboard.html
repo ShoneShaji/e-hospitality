@@ -1,0 +1,25 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<h2>Admin Overview</h2>
+<p class="text-muted">System summary</p>
+
+<div class="admin-cards">
+    <div class="admin-card">
+        <h5>Total Users</h5>
+        <p>{{ total_users }}</p>
+    </div>
+    <div class="admin-card">
+        <h5>Doctors</h5>
+        <p>{{ total_doctors }}</p>
+    </div>
+    <div class="admin-card">
+        <h5>Patients</h5>
+        <p>{{ total_patients }}</p>
+    </div>
+    <div class="admin-card">
+        <h5>Appointments</h5>
+        <p>{{ total_appointments }}</p>
+    </div>
+</div>
+{% endblock %}

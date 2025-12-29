@@ -1,0 +1,30 @@
+{% extends 'doctors/doctor_base.html' %}
+
+{% block doctor_content %}
+
+<div class="dashboard-header">
+    <h2>Welcome, Dr. {{ user.username }}</h2>
+    <p>Manage appointments and patient care</p>
+</div>
+
+<div class="doctor-cards">
+
+    <div class="doc-card">
+        <h5>My Profile</h5>
+        <p>Update your specialization and availability</p>
+        <a href="{% url 'doctor_profile' %}" class="doc-btn">
+            Manage Profile
+        </a>
+    </div>
+
+    <div class="doc-card">
+        <h5>Appointments</h5>
+        <p>View and manage patient appointments</p>
+        <a href="{% url 'doctor_appointments' %}" class="doc-btn green">
+            View Appointments
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

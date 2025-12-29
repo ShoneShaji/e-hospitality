@@ -1,0 +1,33 @@
+{% extends 'doctors/doctor_base.html' %}
+
+{% block doctor_content %}
+<h3>Patient Medical History</h3>
+
+<div class="doc-card mb-3">
+    <p><strong>Name:</strong> {{ patient.user.username }}</p>
+    <p><strong>Age:</strong> {{ patient.age }}</p>
+    <p><strong>Gender:</strong> {{ patient.gender }}</p>
+</div>
+
+<div class="doc-card mb-3">
+    <h5>Health Notes</h5>
+    {% if patient.medical_history %}
+        <p>{{ patient.medical_history }}</p>
+    {% else %}
+        <p class="text-muted">No medical history available.</p>
+    {% endif %}
+</div>
+
+<h5>Prescriptions</h5>
+
+{% for p in prescriptions %}
+<div class="doc-card mb-2">
+    <p><strong>Date:</strong> {{ p.created_at|date:"d M Y" }}</p>
+    <p><strong>Medicines:</strong> {{ p.medicines }}</p>
+    <p><strong>Instructions:</strong> {{ p.instructions }}</p>
+</div>
+{% empty %}
+<p class="text-muted">No prescriptions found.</p>
+{% endfor %}
+
+{% endblock %}

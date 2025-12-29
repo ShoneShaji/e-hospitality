@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/patient_base.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="patient-wrapper">
+
+
+    <aside class="patient-sidebar">
+        <h4 class="brand">E-Hospitality</h4>
+
+        <a href="{% url 'patient_dashboard' %}">Patient Portal</a>
+        <a href="{% url 'book_appointment' %}">Book Appointment</a>
+        <a href="{% url 'my_appointments' %}">My Appointments</a>
+        <a href="{% url 'view_bills' %}">Billing</a>
+        <a href="{% url 'patient_prescriptions' %}">Medical History</a>
+        <a href="{% url 'patient_profile' %}">My Profile</a>
+
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </aside>
+
+    <main class="patient-main">
+        {% block patient_content %}{% endblock %}
+    </main>
+
+</div>
+{% endblock %}

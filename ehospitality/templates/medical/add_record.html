@@ -1,0 +1,10 @@
+<h3>Add Medical Record for {{ patient.user.username }}</h3>
+
+<form method="post">
+{% csrf_token %}
+<input name="diagnosis" placeholder="Diagnosis" required><br>
+<textarea name="medications" placeholder="Medications" required></textarea><br>
+<textarea name="allergies" placeholder="Allergies"></textarea><br>
+<textarea name="treatment_notes" placeholder="Treatment Notes"></textarea><br>
+<button type="submit">Save</button>
+</form>

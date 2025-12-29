@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | E-Hospitality{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="night-scene">
+    <div class="night-glass">
+        <h1>E-Hospitality</h1>
+        <p>Secure Healthcare Access</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="glass-alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+            <input type="password" name="password" placeholder="Password" autocomplete="off" required>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <div class="auth-link mt-2">
+            <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+        </div>
+
+        <div class="auth-link">
+            Don’t have an account?
+            <a href="{% url 'register' %}">Create one</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'patients/patient_base.html' %}
+
+{% block patient_content %}
+<h3 class="mb-3">My Prescriptions</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Date</th>
+        <th>Doctor</th>
+        <th>Medicines</th>
+        <th>Instructions</th>
+        <th>Pharmacy</th>
+    </tr>
+
+    {% for p in prescriptions %}
+    <tr>
+        <td>{{ p.created_at|date:"d M Y" }}</td>
+        <td>{{ p.appointment.doctor.user.username }}</td>
+        <td>{{ p.medicines }}</td>
+        <td>{{ p.instructions }}</td>
+        <td>
+            {% if p.sent_to_pharmacy %}
+                <span class="badge bg-success">Sent</span>
+            {% else %}
+                <span class="badge bg-secondary">Pending</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No prescriptions available.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register | E-Hospitality{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="night-scene">
+    <div class="night-glass">
+
+        <h1>Create Account</h1>
+        <p>Register to E-Hospitality</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="glass-alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="text" name="phone" placeholder="Phone Number">
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+            <select name="role" id="role" required>
+                <option value="" disabled selected>Select Role</option>
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+            </select>
+
+            <!-- Patient fields -->
+            <div id="patient-fields">
+                <select name="gender">
+                    <option value="" disabled selected>Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="number" name="age" placeholder="Age">
+
+                <textarea name="address" placeholder="Address"></textarea>
+            </div>
+
+            <!-- Doctor fields -->
+            <div id="doctor-fields">
+                <input type="text" name="specialization" placeholder="Specialization">
+                <input type="number" name="experience" placeholder="Experience (years)">
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const roleSelect = document.getElementById("role");
+const patientFields = document.getElementById("patient-fields");
+const doctorFields = document.getElementById("doctor-fields");
+
+patientFields.style.display = "none";
+doctorFields.style.display = "none";
+
+roleSelect.addEventListener("change", function () {
+    patientFields.style.display = this.value === "patient" ? "block" : "none";
+    doctorFields.style.display = this.value === "doctor" ? "block" : "none";
+});
+</script>
+{% endblock %}

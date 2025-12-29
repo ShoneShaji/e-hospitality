@@ -1,0 +1,53 @@
+{% extends 'doctors/doctor_base.html' %}
+
+{% block doctor_content %}
+<h3>My Appointments</h3>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-info">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<table class="table table-bordered mt-3">
+  <thead>
+    <tr>
+      <th>Patient</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.patient.user.username }}</td>
+        <td>{{ appt.date }}</td>
+        <td>{{ appt.time }}</td>
+        <td>{{ appt.status }}</td>
+        <td>
+          <a href="{% url 'doctor_patient_details' appt.id %}"
+            class="btn btn-sm btn-info">
+            View Patient
+          </a>  
+
+          {% if appt.status != "Completed" %}
+            <a
+              href="{% url 'prescribe' appt.id %}"
+              class="btn btn-sm btn-success">
+              Prescribe
+            </a>
+          {% else %}
+            <span class="badge bg-secondary">Completed</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="5">No appointments found.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

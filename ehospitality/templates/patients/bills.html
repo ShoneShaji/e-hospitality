@@ -1,0 +1,40 @@
+{% extends 'patients/patient_base.html' %}
+
+{% block patient_content %}
+<h3 class="mb-3">My Bills</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for bill in bills %}
+    <tr>
+        <td>₹ {{ bill.amount }}</td>
+        <td>
+            {% if bill.paid %}
+                <span class="text-success">Paid</span>
+            {% else %}
+                <span class="text-danger">Unpaid</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if not bill.paid %}
+                <a href="{% url 'pay_bill' bill.id %}"
+                   class="btn btn-success btn-sm">
+                   Pay
+                </a>
+            {% else %}
+                <span class="text-muted">N/A</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No bills available.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

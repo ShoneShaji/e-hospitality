@@ -1,0 +1,13 @@
+<h3>My Medical History</h3>
+
+{% for record in records %}
+<hr>
+<p><b>Date:</b> {{ record.created_at }}</p>
+<p><b>Doctor:</b> {{ record.doctor }}</p>
+<p><b>Diagnosis:</b> {{ record.diagnosis }}</p>
+<p><b>Medications:</b> {{ record.medications }}</p>
+<p><b>Allergies:</b> {{ record.allergies }}</p>
+<p><b>Notes:</b> {{ record.treatment_notes }}</p>
+{% empty %}
+<p>No medical records found.</p>
+{% endfor %}

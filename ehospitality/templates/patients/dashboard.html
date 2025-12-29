@@ -1,0 +1,39 @@
+{% extends 'patients/patient_base.html' %}
+{% load static %}
+
+{% block patient_content %}
+
+<div class="dashboard-header">
+    <h2>Welcome, {{ user.username }}</h2>
+    <p>Access your health information</p>
+</div>
+
+<div class="dashboard-cards">
+
+    <div class="dash-card">
+        <h5>My Profile</h5>
+        <p>View or update your personal information</p>
+        <a href="{% url 'patient_profile' %}" class="dash-btn">
+            Manage Profile
+        </a>
+    </div>
+
+    <div class="dash-card">
+        <h5>Appointments</h5>
+        <p>Check your appointment history</p>
+        <a href="{% url 'my_appointments' %}" class="dash-btn green">
+            View Appointments
+        </a>
+    </div>
+
+    <div class="dash-card">
+        <h5>Medical History</h5>
+        <p>View prescriptions and records</p>
+        <a href="{% url 'patient_prescriptions' %}" class="dash-btn info">
+            View Records
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
